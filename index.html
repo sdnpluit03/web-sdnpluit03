@@ -358,10 +358,20 @@
             </div>
             <div>
                 <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Hubungi Kami</h4>
-                <ul class="text-sm text-slate-400 space-y-1.5">
-                    <li>Email: <a id="cms-email-tu" href="mailto:sdnegeripluit3@gmail.com" class="hover:text-white hover:underline">sdnegeripluit3@gmail.com</a></li>
-                    <li>Telepon: <a id="cms-telepon-tu" href="tel:081345678910" class="hover:text-white hover:underline">0813 4567 8910</a></li>
+                <ul id="cms-contact-list" class="text-sm text-slate-400 space-y-1.5">
+                    <li id="cms-email-wrap">Email: <a id="cms-email-tu" href="mailto:sdnegeripluit3@gmail.com" class="hover:text-white hover:underline">sdnegeripluit3@gmail.com</a></li>
+                    <li id="cms-telepon-wrap" class="hidden">Telepon: <a id="cms-telepon-tu" href="tel:081345678910" class="hover:text-white hover:underline">0813 4567 8910</a></li>
                 </ul>
+                <div id="cms-social-wrap" class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a id="cms-ig-link" href="https://www.instagram.com/officialsdnpluit03/" target="_blank" rel="noopener noreferrer"
+                       aria-label="Instagram resmi SDN Pluit 03"
+                       title="Instagram @officialsdnpluit03"
+                       class="group inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 text-slate-300 hover:text-white border border-slate-700/80 hover:border-transparent transition-all duration-300 hover:-translate-y-0.5 shadow-sm">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
@@ -486,25 +496,168 @@
             visi.innerHTML = words.map((w, i) => `<span aria-hidden="true" class="word" style="--i:${i}">${esc(w)}</span>`).join(' ');
         }
 
-        function applyBeranda(b) {
+        const SOCIAL_ICONS = {
+            instagram: {
+                label: 'Instagram',
+                hover: 'hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600',
+                buildUrl: v => /^https?:\/\//i.test(v) ? v : 'https://www.instagram.com/' + encodeURIComponent(v.replace(/^@/, '')) + '/',
+                svg: '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>'
+            },
+            tiktok: {
+                label: 'TikTok',
+                hover: 'hover:bg-slate-950',
+                buildUrl: v => /^https?:\/\//i.test(v) ? v : 'https://www.tiktok.com/@' + encodeURIComponent(v.replace(/^@/, '')),
+                svg: '<path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>'
+            },
+            youtube: {
+                label: 'YouTube',
+                hover: 'hover:bg-red-600',
+                buildUrl: v => /^https?:\/\//i.test(v) ? v : 'https://www.youtube.com/@' + encodeURIComponent(v.replace(/^@/, '')),
+                svg: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>'
+            },
+            facebook: {
+                label: 'Facebook',
+                hover: 'hover:bg-blue-600',
+                buildUrl: v => /^https?:\/\//i.test(v) ? v : 'https://www.facebook.com/' + encodeURIComponent(v.replace(/^@/, '')),
+                svg: '<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>'
+            },
+            whatsapp: {
+                label: 'WhatsApp',
+                hover: 'hover:bg-emerald-600',
+                buildUrl: v => /^https?:\/\//i.test(v) ? v : 'https://wa.me/' + v.replace(/[^\d]/g, '').replace(/^0/, '62'),
+                svg: '<path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .16 5.32.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.58 0 11.91-5.33 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.07 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.87 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>'
+            }
+        };
+
+        function parseCmsField(b, key, extraStatusObj) {
+            const raw = b?.[key];
+            let val = raw;
+            let status = extraStatusObj?.[key]
+                ?? b?.[key + '_Status']
+                ?? b?.[key + '_status']
+                ?? b?.['Status_' + key]
+                ?? b?.['status_' + key];
+
+            if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+                val = raw.isi ?? raw.Isi ?? raw.value ?? raw.Value ?? raw.text ?? '';
+                if (status === undefined) {
+                    status = raw.status ?? raw.Status ?? raw.aktif ?? raw.Aktif;
+                }
+            }
+            const cleanVal = val !== undefined && val !== null ? String(val).trim() : '';
+            const cleanStatus = status !== undefined && status !== null ? String(status).trim().toLowerCase() : '';
+            return { val: cleanVal, status: cleanStatus };
+        }
+
+        function isFieldActive(status, defaultWhenBlank = true) {
+            if (!status) return defaultWhenBlank;
+            return !['nonaktif', 'non-aktif', 'non aktif', 'tidak aktif', 'off', 'false', '0', 'hide'].includes(status);
+        }
+
+        function applyBeranda(b, statusMap, itemsList) {
             if (!b) return;
-            const reveal = (id, v) => {
+            const reveal = (id, key) => {
                 const el = $(id);
                 if (!el) return;
-                if (v !== undefined && v !== null && String(v).trim() !== '') {
-                    el.textContent = String(v).trim();
-                }
+                const { val } = parseCmsField(b, key, statusMap);
+                if (val !== '') el.textContent = val;
                 el.classList.remove('opacity-0');
                 el.style.opacity = '1';
             };
-            reveal('cms-hero-judul', b.Hero_Judul);
-            reveal('cms-hero-deskripsi', b.Hero_Deskripsi);
-            if (b.Stat_Akreditasi) $('cms-stat-akreditasi').textContent = b.Stat_Akreditasi;
-            reveal('cms-visi', b.Visi);
+            reveal('cms-hero-judul', 'Hero_Judul');
+            reveal('cms-hero-deskripsi', 'Hero_Deskripsi');
+            const akr = parseCmsField(b, 'Stat_Akreditasi', statusMap);
+            if (akr.val) $('cms-stat-akreditasi').textContent = akr.val;
+            reveal('cms-visi', 'Visi');
             visiWordsRendered = false;
             renderVisiWords();
-            if (b.Email_TU) { const a = $('cms-email-tu'); a.textContent = b.Email_TU; a.href = 'mailto:' + b.Email_TU; }
-            if (b.Telepon_TU) { const a = $('cms-telepon-tu'); a.textContent = b.Telepon_TU; a.href = 'tel:' + String(b.Telepon_TU).replace(/[^\d+]/g, ''); }
+
+            const email = parseCmsField(b, 'Email_TU', statusMap);
+            const emailWrap = $('cms-email-wrap');
+            if (emailWrap) {
+                const showEmail = isFieldActive(email.status, true);
+                emailWrap.classList.toggle('hidden', !showEmail);
+                if (showEmail && email.val) {
+                    const a = $('cms-email-tu');
+                    a.textContent = email.val;
+                    a.href = 'mailto:' + email.val;
+                }
+            }
+
+            const telp = parseCmsField(b, 'Telepon_TU', statusMap);
+            const telpWrap = $('cms-telepon-wrap');
+            if (telpWrap) {
+                const showTelp = telp.status ? isFieldActive(telp.status, false) : false;
+                telpWrap.classList.toggle('hidden', !showTelp || !telp.val);
+                if (showTelp && telp.val) {
+                    const a = $('cms-telepon-tu');
+                    a.textContent = telp.val;
+                    a.href = 'tel:' + telp.val.replace(/[^\d+]/g, '');
+                }
+            }
+
+            const socialWrap = $('cms-social-wrap');
+            const contactList = $('cms-contact-list');
+            const RESERVED = new Set(['hero_judul', 'hero_deskripsi', 'stat_akreditasi', 'visi', 'email_tu', 'telepon_tu']);
+
+            const entries = Array.isArray(itemsList) && itemsList.length
+                ? itemsList.map(it => ({
+                    key: String(it.kunci || '').trim(),
+                    val: String(it.isi || '').trim(),
+                    status: String(it.status || '').trim().toLowerCase()
+                }))
+                : Object.keys(b)
+                    .filter(k => !/_status$/i.test(k) && !/^status_/i.test(k))
+                    .map(k => {
+                        const p = parseCmsField(b, k, statusMap);
+                        return { key: k, val: p.val, status: p.status };
+                    });
+
+            if (socialWrap) {
+                const socialButtons = [];
+                entries.forEach(({ key, val, status }) => {
+                    const low = key.toLowerCase();
+                    if (!SOCIAL_ICONS[low]) return;
+                    if (!isFieldActive(status, true) || !val) return;
+                    const cfg = SOCIAL_ICONS[low];
+                    const href = cfg.buildUrl(val);
+                    socialButtons.push(`
+                        <a href="${esc(href)}" target="_blank" rel="noopener noreferrer"
+                           aria-label="${esc(cfg.label)} resmi SDN Pluit 03"
+                           title="${esc(cfg.label)} (${esc(val)})"
+                           class="group inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 ${cfg.hover} text-slate-300 hover:text-white border border-slate-700/80 hover:border-transparent transition-all duration-300 hover:-translate-y-0.5 shadow-sm">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">${cfg.svg}</svg>
+                        </a>
+                    `);
+                });
+                if (socialButtons.length) {
+                    socialWrap.innerHTML = socialButtons.join('');
+                    socialWrap.classList.remove('hidden');
+                } else {
+                    const ig = parseCmsField(b, 'Instagram', statusMap);
+                    if (!isFieldActive(ig.status, true)) socialWrap.classList.add('hidden');
+                }
+            }
+
+            if (contactList) {
+                contactList.querySelectorAll('[data-dynamic-contact]').forEach(el => el.remove());
+                entries.forEach(({ key, val, status }) => {
+                    const low = key.toLowerCase();
+                    if (RESERVED.has(low) || SOCIAL_ICONS[low]) return;
+                    if (!isFieldActive(status, false) || !val) return;
+                    const label = key.replace(/_/g, ' ');
+                    const li = document.createElement('li');
+                    li.setAttribute('data-dynamic-contact', '1');
+                    if (/^https?:\/\//i.test(val)) {
+                        li.innerHTML = `${esc(label)}: <a href="${esc(val)}" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">${esc(val.replace(/^https?:\/\//i, ''))}</a>`;
+                    } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                        li.innerHTML = `${esc(label)}: <a href="mailto:${esc(val)}" class="hover:text-white hover:underline">${esc(val)}</a>`;
+                    } else {
+                        li.textContent = `${label}: ${val}`;
+                    }
+                    contactList.appendChild(li);
+                });
+            }
         }
 
         function showState(html) {
@@ -543,7 +696,7 @@
                 const res = await fetch(API_URL, { signal: ctrl.signal });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const result = await res.json();
-                applyBeranda(result.beranda);
+                applyBeranda(result.beranda, result.beranda_status || result.status, result.beranda_items);
                 renderNews(Array.isArray(result.pengumuman) ? result.pengumuman : []);
             } catch (err) {
                 console.error("Gagal mengambil data:", err);
