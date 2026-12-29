@@ -104,6 +104,16 @@
             .medal-badge::before { display: none; }
         }
         @keyframes nudge { to { transform: translateY(6px); } }
+        .news-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .news-carousel::-webkit-scrollbar { display: none; }
+        .news-slide { flex: 0 0 100%; scroll-snap-align: start; }
         :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
@@ -510,19 +520,120 @@
             updateSlider(currentSlide + 1);
         }, 4000);
 
-        // 3. Popup pengumuman
+        // 3. Popup pengumuman + multi-foto carousel
         let pengumumanData = [], lastFocus = null;
         const newsModal = $('news-modal');
 
+        function normalizeClientDriveUrl(u) {
+            const str = String(u || '').trim();
+            if (str.includes('drive.google.com')) {
+                const m = str.match(/\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+            }
+            return str;
+        }
+
+        function getNewsImages(item) {
+            if (Array.isArray(item?.Gambar_List) && item.Gambar_List.length) {
+                return item.Gambar_List.map(normalizeClientDriveUrl).filter(isUrl);
+            }
+            const raw = (item?.Link_Gambar || '').toString().trim();
+            if (!raw) return [];
+            return raw.split(/[\r\n,|]+|\s+(?=https?:\/\/)/i)
+                .map(normalizeClientDriveUrl)
+                .filter(isUrl);
+        }
+
+        function buildModalCarousel(images, title) {
+            const wrap = document.createElement('div');
+            wrap.className = 'relative bg-slate-950 select-none';
+
+            const trackEl = document.createElement('div');
+            trackEl.className = 'news-carousel';
+
+            images.forEach((url, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'news-slide flex items-center justify-center bg-slate-950';
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `${title || 'Pengumuman'} - foto ${idx + 1}`;
+                img.loading = idx === 0 ? 'eager' : 'lazy';
+                img.decoding = 'async';
+                img.className = 'w-full max-h-80 object-contain';
+                img.addEventListener('error', () => {
+                    slide.remove();
+                    syncUi();
+                }, { once: true });
+                slide.append(img);
+                trackEl.append(slide);
+            });
+            wrap.append(trackEl);
+
+            if (images.length <= 1) return wrap;
+
+            const prevBtn = Object.assign(document.createElement('button'), {
+                type: 'button',
+                innerHTML: '&#10094;',
+                'aria-label': 'Foto sebelumnya',
+                className: 'absolute left-3 top-1/2 -translate-y-1/2 bg-black/55 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition'
+            });
+            const nextBtn = Object.assign(document.createElement('button'), {
+                type: 'button',
+                innerHTML: '&#10095;',
+                'aria-label': 'Foto berikutnya',
+                className: 'absolute right-3 top-1/2 -translate-y-1/2 bg-black/55 hover:bg-black/80 text-white w-9 h-9 rounded-full flex items-center justify-center transition'
+            });
+            const counterEl = Object.assign(document.createElement('div'), {
+                className: 'absolute bottom-3 left-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm'
+            });
+            const dotsEl = document.createElement('div');
+            dotsEl.className = 'absolute bottom-3 right-3 flex gap-1.5 bg-black/45 px-2.5 py-1.5 rounded-full backdrop-blur-sm';
+
+            function getSlides() { return [...trackEl.querySelectorAll('.news-slide')]; }
+            function getIndex() {
+                const w = trackEl.clientWidth || 1;
+                return Math.min(Math.max(0, Math.round(trackEl.scrollLeft / w)), Math.max(0, getSlides().length - 1));
+            }
+            function goTo(i) {
+                const slides = getSlides();
+                if (!slides.length) return;
+                const target = (i + slides.length) % slides.length;
+                trackEl.scrollTo({ left: target * trackEl.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+            function syncUi() {
+                const slides = getSlides();
+                const multi = slides.length > 1;
+                prevBtn.classList.toggle('hidden', !multi);
+                nextBtn.classList.toggle('hidden', !multi);
+                dotsEl.classList.toggle('hidden', !multi);
+                if (!slides.length) { wrap.remove(); return; }
+                const cur = getIndex();
+                counterEl.textContent = `${cur + 1} / ${slides.length}`;
+                dotsEl.innerHTML = slides.map((_, i) =>
+                    `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}" class="w-2 h-2 rounded-full transition ${i === cur ? 'bg-white scale-110' : 'bg-white/45'}"></button>`
+                ).join('');
+            }
+
+            prevBtn.addEventListener('click', () => goTo(getIndex() - 1));
+            nextBtn.addEventListener('click', () => goTo(getIndex() + 1));
+            dotsEl.addEventListener('click', e => {
+                const b = e.target.closest('[data-i]');
+                if (b) goTo(+b.dataset.i);
+            });
+            trackEl.addEventListener('scroll', () => requestAnimationFrame(syncUi), { passive: true });
+
+            wrap.append(prevBtn, nextBtn, counterEl, dotsEl);
+            requestAnimationFrame(syncUi);
+            return wrap;
+        }
+
         function openNewsModal(index) {
             const item = pengumumanData[index]; if (!item) return;
-            const url = (item.Link_Gambar || '').toString().trim(), box = $('modal-image-container');
+            const imgs = getNewsImages(item);
+            const box = $('modal-image-container');
             box.replaceChildren();
-            if (isUrl(url)) {
-                const img = Object.assign(new Image(), { src: url, alt: item.Judul || '', className: 'w-full max-h-80 object-cover' });
-                img.addEventListener('error', () => img.remove(), { once: true });
-                box.append(img);
-            }
+            if (imgs.length) box.append(buildModalCarousel(imgs, item.Judul || 'Pengumuman'));
+
             $('modal-tanggal').textContent = item.Tanggal || '-';
             $('modal-judul').textContent = item.Judul || 'Pengumuman';
             $('modal-isi').textContent = item.Isi || '';
@@ -532,6 +643,7 @@
             $('close-modal').focus();
         }
         function closeNewsModal() {
+            $('modal-image-container').replaceChildren();
             newsModal.classList.add('hidden'); newsModal.classList.remove('flex');
             document.body.classList.remove('overflow-hidden');
             lastFocus?.focus();
@@ -771,10 +883,17 @@
             }
 
             box.innerHTML = visibleList.map((item, i) => {
-                const url = (item.Link_Gambar || '').toString().trim();
+                const imgs = getNewsImages(item);
+                const firstUrl = imgs[0] || '';
+                const countBadge = imgs.length > 1
+                    ? `<span class="absolute top-2.5 left-2.5 bg-slate-900/75 text-white text-[11px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">${imgs.length} foto</span>`
+                    : '';
                 return `
                 <article data-i="${i}" tabindex="0" role="button" class="cursor-pointer bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col">
-                    ${isUrl(url) ? `<img data-fb src="${esc(url)}" alt="${esc(item.Judul)}" loading="lazy" class="w-full h-44 object-cover">` : '<div data-empty></div>'}
+                    <div class="relative">
+                        ${isUrl(firstUrl) ? `<img data-fb src="${esc(firstUrl)}" alt="${esc(item.Judul)}" loading="lazy" class="w-full h-44 object-cover">` : '<div data-empty></div>'}
+                        ${countBadge}
+                    </div>
                     <div class="p-6 flex-1 flex flex-col">
                         <span class="text-xs font-bold text-blue-700 bg-blue-50 self-start px-2.5 py-1 rounded-md">${esc(item.Tanggal || '-')}</span>
                         <h3 class="text-lg font-bold text-slate-900 mt-3 mb-2 leading-snug">${esc(item.Judul)}</h3>
