@@ -50,6 +50,10 @@
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-3px) rotate(-3deg); }
         }
+        @keyframes avatarFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-2.5px) scale(1.02); }
+        }
         @keyframes medalShine {
             0% { transform: translateX(-140%) rotate(22deg); }
             100% { transform: translateX(180%) rotate(22deg); }
@@ -71,6 +75,18 @@
         }
         .ach-card:hover::after {
             transform: scaleX(1);
+        }
+        .avatar-badge {
+            position: relative;
+            overflow: hidden;
+            animation: avatarFloat 3.8s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .ach-card:hover .avatar-badge,
+        .avatar-badge:hover {
+            animation-play-state: paused;
+            transform: scale(1.08);
+            box-shadow: 0 6px 14px rgba(29, 78, 216, 0.14);
         }
         .medal-badge {
             position: relative;
@@ -100,6 +116,7 @@
         @media (prefers-reduced-motion: reduce) {
             .ach-card { opacity: 1; animation: none; }
             .ach-card::after { display: none; }
+            .avatar-badge { animation: none; }
             .medal-badge { animation: none; }
             .medal-badge::before { display: none; }
         }
@@ -141,6 +158,7 @@
                     <a href="#beranda" class="hover:text-blue-700 transition">Beranda</a>
                     <a href="#pengumuman" class="hover:text-blue-700 transition">Pengumuman</a>
                     <a href="#profil" class="hover:text-blue-700 transition">Profil</a>
+                    <a href="#prestasi" class="hover:text-blue-700 transition">Prestasi</a>
                     <a href="#visimisi" class="hover:text-blue-700 transition">Visi &amp; Misi</a>
                     <a href="#kontak" class="hover:text-blue-700 transition">Kontak</a>
                     <a href="https://tryout.sdnpluit03.com/" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3.5 py-2 rounded-lg shadow-sm transition-all duration-200 hover:-translate-y-0.5">
@@ -173,6 +191,7 @@
             <a href="#beranda" class="block py-2 hover:text-blue-700">Beranda</a>
             <a href="#pengumuman" class="block py-2 hover:text-blue-700">Pengumuman</a>
             <a href="#profil" class="block py-2 hover:text-blue-700">Profil</a>
+            <a href="#prestasi" class="block py-2 hover:text-blue-700">Prestasi</a>
             <a href="#visimisi" class="block py-2 hover:text-blue-700">Visi &amp; Misi</a>
             <a href="#kontak" class="block py-2 hover:text-blue-700">Kontak</a>
             <a href="https://tryout.sdnpluit03.com/" class="flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold py-2.5 rounded-lg mt-2 shadow-sm">
@@ -193,11 +212,9 @@
 
         <div id="hero-content" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-40 md:pb-48 relative z-10 will-change-transform">
             <div class="max-w-3xl">
-                <span class="rise inline-block bg-blue-700/60 backdrop-blur-sm border border-blue-300/30 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-5">
-                    Website Resmi Sekolah Dasar Negeri Pluit 03
-                </span>
-                <h1 id="cms-hero-judul" class="rise opacity-0 text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6" style="animation-delay:.1s"></h1>
-                <p id="cms-hero-deskripsi" class="rise opacity-0 text-blue-100 text-base md:text-lg leading-relaxed mb-8 max-w-2xl" style="animation-delay:.2s"></p>
+                <span id="cms-hero-badge" class="rise hidden inline-block bg-blue-700/60 backdrop-blur-sm border border-blue-300/30 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-5"></span>
+                <h1 id="cms-hero-judul" class="rise hidden opacity-0 text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6" style="animation-delay:.1s"></h1>
+                <p id="cms-hero-deskripsi" class="rise hidden opacity-0 text-blue-100 text-base md:text-lg leading-relaxed mb-8 max-w-2xl" style="animation-delay:.2s"></p>
                 <div class="rise flex flex-wrap gap-3.5" style="animation-delay:.3s">
                     <a href="https://tryout.sdnpluit03.com/" class="inline-flex items-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5">
                         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -225,26 +242,9 @@
         <svg class="wave-front absolute bottom-0 left-0 w-[200%] h-14 md:h-20 text-slate-50 pointer-events-none" viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,40 C360,0 360,80 720,40 C1080,0 1080,80 1440,40 C1800,0 1800,80 2160,40 C2520,0 2520,80 2880,40 V80 H0Z"/></svg>
     </header>
 
-    <!-- QUICK STATS BAR -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-                <div class="text-2xl md:text-3xl font-extrabold text-blue-800">1983</div>
-                <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">Tahun Berdiri</div>
-            </div>
-            <div>
-                <div class="text-2xl md:text-3xl font-extrabold text-blue-800">1.436 m²</div>
-                <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">Luas Lahan</div>
-            </div>
-            <div>
-                <div id="cms-stat-akreditasi" class="text-2xl md:text-3xl font-extrabold text-blue-800">A (95)</div>
-                <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">Akreditasi</div>
-            </div>
-            <div>
-                <div class="text-2xl md:text-3xl font-extrabold text-blue-800">20104896</div>
-                <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">NPSN</div>
-            </div>
-        </div>
+    <!-- QUICK STATS BAR (100% DARI SHEET BERANDA) -->
+    <section id="stats-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+        <div id="cms-stats-grid" class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"></div>
     </section>
 
     <!-- PENGUMUMAN & BERITA -->
@@ -272,90 +272,60 @@
         </div>
     </section>
 
-    <!-- PROFIL & SLIDER 5 FOTO SEKOLAH -->
-    <section id="profil" class="bg-white border-y border-slate-200 py-20">
+    <!-- PROFIL & SLIDER FOTO SEKOLAH (100% DARI SHEET PROFIL) -->
+    <section id="profil" class="hidden bg-white border-y border-slate-200 py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
-            <!-- Slider 5 Foto -->
-            <div id="school-slider" class="relative rounded-2xl overflow-hidden shadow-md bg-slate-100 aspect-video group">
-                <div id="slider-track" class="flex h-full transition-transform duration-500 ease-in-out">
-                    <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                        <img src="foto1.jpg" alt="SDN Pluit 03 - Foto 1" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-slate-500 text-sm font-medium\'>Upload foto1.jpg ke GitHub</span>'">
-                    </div>
-                    <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                        <img src="foto2.jpg" alt="SDN Pluit 03 - Foto 2" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-slate-500 text-sm font-medium\'>Upload foto2.jpg ke GitHub</span>'">
-                    </div>
-                    <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                        <img src="foto3.jpg" alt="SDN Pluit 03 - Foto 3" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-slate-500 text-sm font-medium\'>Upload foto3.jpg ke GitHub</span>'">
-                    </div>
-                    <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                        <img src="foto4.jpg" alt="SDN Pluit 03 - Foto 4" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-slate-500 text-sm font-medium\'>Upload foto4.jpg ke GitHub</span>'">
-                    </div>
-                    <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                        <img src="foto5.jpg" alt="SDN Pluit 03 - Foto 5" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-slate-500 text-sm font-medium\'>Upload foto5.jpg ke GitHub</span>'">
-                    </div>
-                </div>
+            <!-- Slider Foto Dinamis -->
+            <div id="school-slider" class="hidden relative rounded-2xl overflow-hidden shadow-md bg-slate-100 aspect-video group">
+                <div id="slider-track" class="flex h-full transition-transform duration-500 ease-in-out"></div>
 
-                <button id="prev-slide" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
+                <button id="prev-slide" type="button" aria-label="Foto sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
                     &#10094;
                 </button>
-                <button id="next-slide" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
+                <button id="next-slide" type="button" aria-label="Foto berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
                     &#10095;
                 </button>
 
-                <div id="slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                    <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white transition" data-index="0"></button>
-                    <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 transition" data-index="1"></button>
-                    <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 transition" data-index="2"></button>
-                    <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 transition" data-index="3"></button>
-                    <button class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 transition" data-index="4"></button>
-                </div>
+                <div id="slider-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm"></div>
             </div>
 
-            <!-- Teks Sejarah & Identitas Sekolah -->
-            <div>
+            <!-- Teks Sejarah & Identitas Sekolah Dinamis -->
+            <div id="cms-profil-text-col">
                 <span class="text-blue-700 font-bold text-sm uppercase tracking-wider">Tentang Kami</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 mt-1 mb-5">Profil &amp; Sejarah SDN Pluit 03</h2>
-                <p class="text-slate-600 leading-relaxed mb-4">
-                    SDN Pluit 03 didirikan pada <strong>18 Oktober 1983</strong> berdasarkan Nomor SK Pendirian <strong>3144/1983</strong>. Berlokasi di Kelurahan Pluit, Kecamatan Penjaringan, Jakarta Utara, sekolah ini berdiri di atas lahan seluas <strong>1.436 m²</strong> dengan luas bangunan <strong>5.058 m²</strong>.
-                </p>
-                <p class="text-slate-600 leading-relaxed mb-5">
-                    Dengan status <strong>Terakreditasi A (Nilai 95)</strong> berdasarkan SK Nomor <strong>1346/BAN-SM/SK/2021</strong> tanggal 8 Desember 2021, kami terus berkomitmen memberikan layanan pendidikan dasar yang unggul, inklusif, dan adaptif terhadap perkembangan teknologi.
-                </p>
-                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
-                    <div>
-                        <span class="text-slate-500 text-xs block">NPSN</span>
-                        <span class="font-bold text-slate-900">20104896</span>
-                    </div>
-                    <div>
-                        <span class="text-slate-500 text-xs block">NSS</span>
-                        <span class="font-bold text-slate-900">101016102023</span>
-                    </div>
-                </div>
+                <h2 id="cms-profil-judul" class="hidden text-3xl font-extrabold text-slate-900 mt-1 mb-5"></h2>
+                <div id="cms-profil-paragraphs"></div>
+                <div id="cms-profil-info" class="hidden grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm mt-5"></div>
             </div>
         </div>
     </section>
 
-    <!-- PRESTASI SEKOLAH -->
+    <!-- PRESTASI SEKOLAH (100% DARI SHEET PRESTASI) -->
     <section id="prestasi" class="bg-slate-50 py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
                 <div>
                     <span class="text-blue-700 font-bold text-xs uppercase tracking-widest">Jejak Capaian</span>
                     <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Prestasi Siswa</h2>
-                    <p id="prestasi-counter" class="text-slate-500 text-sm mt-1">
-                        Menampilkan 3 dari 20 prestasi terbaru SDN Pluit 03.
-                    </p>
+                    <p id="prestasi-counter" class="text-slate-500 text-sm mt-1">Memuat data prestasi...</p>
                 </div>
-                <div class="flex flex-wrap gap-1.5" id="prestasi-filters" role="tablist" aria-label="Filter bidang prestasi"></div>
+                <div class="flex flex-wrap gap-1.5 hidden" id="prestasi-filters" role="tablist" aria-label="Filter bidang prestasi"></div>
             </div>
 
-            <div id="prestasi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="prestasi-loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 animate-pulse h-44"></div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 animate-pulse h-44 hidden md:block"></div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 animate-pulse h-44 hidden lg:block"></div>
+            </div>
 
-            <div id="prestasi-toggle-wrap" class="mt-7 text-center">
+            <div id="prestasi-state" class="hidden text-center text-slate-500 py-10"></div>
+
+            <div id="prestasi-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div id="prestasi-toggle-wrap" class="mt-7 text-center hidden">
                 <button type="button" id="btn-toggle-prestasi"
                     class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-blue-800 border border-slate-200 hover:border-blue-300 font-bold text-xs px-5 py-2.5 rounded-full shadow-sm transition-all duration-200 hover:-translate-y-0.5">
-                    <span id="btn-prestasi-label">Lihat Semua 20 Prestasi</span>
+                    <span id="btn-prestasi-label">Lihat Semua Prestasi</span>
                     <span id="btn-prestasi-arrow" class="transition-transform duration-300">&darr;</span>
                 </button>
             </div>
@@ -380,7 +350,7 @@
                     <div id="bubbles" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
                     <div id="vm-content" class="relative z-10 max-w-6xl mx-auto h-full grid content-center lg:grid-cols-[1.1fr_1fr] gap-x-12 gap-y-4 px-5 pt-4 pb-16 md:px-8 md:pt-8 md:pb-20 will-change-transform">
-                        <div class="lg:col-start-1 lg:row-start-1 self-end">
+                        <div id="cms-visi-wrap" class="hidden lg:col-start-1 lg:row-start-1 self-end">
                             <span class="text-amber-300 font-bold text-xs uppercase tracking-widest">Visi Sekolah</span>
                             <p id="cms-visi" class="opacity-0 text-sm md:text-lg lg:text-2xl font-bold mt-2 leading-snug"></p>
                         </div>
@@ -434,19 +404,10 @@
             <div>
                 <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Hubungi Kami</h4>
                 <ul id="cms-contact-list" class="text-sm text-slate-400 space-y-1.5">
-                    <li id="cms-email-wrap">Email: <a id="cms-email-tu" href="mailto:sdnegeripluit3@gmail.com" class="hover:text-white hover:underline">sdnegeripluit3@gmail.com</a></li>
-                    <li id="cms-telepon-wrap" class="hidden">Telepon: <a id="cms-telepon-tu" href="tel:081345678910" class="hover:text-white hover:underline">0813 4567 8910</a></li>
+                    <li id="cms-email-wrap" class="hidden">Email: <a id="cms-email-tu" href="#" class="hover:text-white hover:underline"></a></li>
+                    <li id="cms-telepon-wrap" class="hidden">Telepon: <a id="cms-telepon-tu" href="#" class="hover:text-white hover:underline"></a></li>
                 </ul>
-                <div id="cms-social-wrap" class="mt-4 flex flex-wrap items-center gap-2.5">
-                    <a id="cms-ig-link" href="https://www.instagram.com/officialsdnpluit03/" target="_blank" rel="noopener noreferrer"
-                       aria-label="Instagram resmi SDN Pluit 03"
-                       title="Instagram @officialsdnpluit03"
-                       class="group inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-800 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 text-slate-300 hover:text-white border border-slate-700/80 hover:border-transparent transition-all duration-300 hover:-translate-y-0.5 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </a>
-                </div>
+                <div id="cms-social-wrap" class="hidden mt-4 flex flex-wrap items-center gap-2.5"></div>
             </div>
         </div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
@@ -476,6 +437,8 @@
         const $ = id => document.getElementById(id);
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const isUrl = u => /^https?:\/\//i.test(u);
+        const isImgSrc = u => isUrl(u) || /^[a-zA-Z0-9_./-]+\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(String(u || '').trim());
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         $('year').textContent = new Date().getFullYear();
 
         // 1. Menu mobile (menutup setelah klik link / Esc)
@@ -488,37 +451,85 @@
         menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
         mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
-        // 2. Slider 5 foto (satu timer saja, bisa di-swipe)
-        const track = $('slider-track'), dots = document.querySelectorAll('.slider-dot'), sliderEl = $('school-slider');
-        const totalSlides = 5, reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let currentSlide = 0, hovering = false, lastTouch = 0;
+        // 2. Slider foto dinamis di bagian Profil
+        let sliderTimer = null;
+        function initProfilSlider(photoList) {
+            const sliderEl = $('school-slider');
+            const track = $('slider-track');
+            const dotsEl = $('slider-dots');
+            const prevBtn = $('prev-slide');
+            const nextBtn = $('next-slide');
+            if (!sliderEl || !track || !dotsEl) return;
 
-        function updateSlider(index) {
-            currentSlide = (index + totalSlides) % totalSlides;
-            track.style.transform = `translateX(-${currentSlide * 100}%)`;
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('bg-white', i === currentSlide);
-                dot.classList.toggle('bg-white/50', i !== currentSlide);
-            });
+            if (sliderTimer) {
+                clearInterval(sliderTimer);
+                sliderTimer = null;
+            }
+
+            if (!Array.isArray(photoList) || !photoList.length) {
+                sliderEl.classList.add('hidden');
+                return;
+            }
+
+            const total = photoList.length;
+            let currentSlide = 0, hovering = false, lastTouch = 0;
+
+            track.innerHTML = photoList.map((src, i) => `
+                <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
+                    <img src="${esc(src)}" alt="SDN Pluit 03 - Foto ${i + 1}" ${i === 0 ? '' : 'loading="lazy"'} class="w-full h-full object-cover"
+                         onerror="this.outerHTML='<span class=\\'text-slate-500 text-sm font-medium\\'>Foto tidak tersedia</span>'">
+                </div>
+            `).join('');
+
+            const hasMultiple = total > 1;
+            prevBtn?.classList.toggle('hidden', !hasMultiple);
+            nextBtn?.classList.toggle('hidden', !hasMultiple);
+            dotsEl.classList.toggle('hidden', !hasMultiple);
+
+            dotsEl.innerHTML = hasMultiple
+                ? photoList.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" class="slider-dot w-2.5 h-2.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/50'} transition" data-index="${i}"></button>`).join('')
+                : '';
+
+            const dots = dotsEl.querySelectorAll('.slider-dot');
+
+            function updateSlider(index) {
+                currentSlide = (index + total) % total;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('bg-white', i === currentSlide);
+                    dot.classList.toggle('bg-white/50', i !== currentSlide);
+                });
+            }
+
+            const manual = fn => { lastTouch = Date.now(); fn(); };
+            if (nextBtn) nextBtn.onclick = () => manual(() => updateSlider(currentSlide + 1));
+            if (prevBtn) prevBtn.onclick = () => manual(() => updateSlider(currentSlide - 1));
+            dots.forEach(dot => dot.addEventListener('click', () => manual(() => updateSlider(+dot.dataset.index))));
+
+            if (!sliderEl.dataset.touchBound) {
+                sliderEl.dataset.touchBound = '1';
+                sliderEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+                sliderEl.addEventListener('pointerleave', () => hovering = false);
+                let startX = null;
+                sliderEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; lastTouch = Date.now(); }, { passive: true });
+                sliderEl.addEventListener('touchend', e => {
+                    if (startX === null) return;
+                    const dx = e.changedTouches[0].clientX - startX; startX = null;
+                    if (Math.abs(dx) > 40 && nextBtn && prevBtn) {
+                        (dx < 0 ? nextBtn : prevBtn).click();
+                    }
+                });
+            }
+
+            sliderEl.classList.remove('hidden');
+
+            if (hasMultiple && !reduceMotion) {
+                sliderTimer = setInterval(() => {
+                    if (hovering || document.hidden || Date.now() - lastTouch < 6000) return;
+                    updateSlider(currentSlide + 1);
+                }, 4000);
+            }
         }
-        const manual = fn => { lastTouch = Date.now(); fn(); };
-        $('next-slide').addEventListener('click', () => manual(() => updateSlider(currentSlide + 1)));
-        $('prev-slide').addEventListener('click', () => manual(() => updateSlider(currentSlide - 1)));
-        dots.forEach(dot => dot.addEventListener('click', () => manual(() => updateSlider(+dot.dataset.index))));
-
-        sliderEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-        sliderEl.addEventListener('pointerleave', () => hovering = false);
-        let startX = null;
-        sliderEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; lastTouch = Date.now(); }, { passive: true });
-        sliderEl.addEventListener('touchend', e => {
-            if (startX === null) return;
-            const dx = e.changedTouches[0].clientX - startX; startX = null;
-            if (Math.abs(dx) > 40) manual(() => updateSlider(currentSlide + (dx < 0 ? 1 : -1)));
-        });
-        if (!reduceMotion) setInterval(() => {
-            if (hovering || document.hidden || Date.now() - lastTouch < 6000) return;
-            updateSlider(currentSlide + 1);
-        }, 4000);
 
         // 3. Popup pengumuman + multi-foto carousel
         let pengumumanData = [], lastFocus = null;
@@ -655,7 +666,7 @@
             if (!newsModal.classList.contains('hidden')) closeNewsModal(); else setMenu(false);
         });
 
-        // 4. Data dari Google Apps Script
+        // 4. Data dari Google Apps Script (100% single source of truth dari Sheet)
         const API_URL = "https://script.google.com/macros/s/AKfycbxRbSM4U8IqFIr25rfHH8H3_s77cnut4xNfzeHW4-mLn02CxgLWHcx8J2YaS76DLbF2/exec";
         const fallbackBanner = () => Object.assign(document.createElement('div'), {
             className: 'w-full h-44 bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center text-blue-800 font-bold text-sm tracking-wide',
@@ -706,96 +717,153 @@
             }
         };
 
-        function parseCmsField(b, key, extraStatusObj) {
-            const raw = b?.[key];
-            let val = raw;
-            let status = extraStatusObj?.[key]
-                ?? b?.[key + '_Status']
-                ?? b?.[key + '_status']
-                ?? b?.['Status_' + key]
-                ?? b?.['status_' + key];
+        function isFieldActive(status) {
+            const s = String(status ?? '').trim().toLowerCase();
+            return s === 'aktif';
+        }
 
-            if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-                val = raw.isi ?? raw.Isi ?? raw.value ?? raw.Value ?? raw.text ?? '';
-                if (status === undefined) {
-                    status = raw.status ?? raw.Status ?? raw.aktif ?? raw.Aktif;
+        function normalizeKvItems(itemsList, fallbackObj) {
+            if (Array.isArray(itemsList) && itemsList.length) {
+                return itemsList.map(it => ({
+                    key: String(it.kunci || '').trim(),
+                    label: String(it.label || '').trim(),
+                    val: String(it.isi || '').trim(),
+                    status: String(it.status || '').trim().toLowerCase(),
+                    fotoList: Array.isArray(it.foto_list) ? it.foto_list : null
+                })).filter(x => x.key);
+            }
+            if (fallbackObj && typeof fallbackObj === 'object') {
+                return Object.keys(fallbackObj).map(k => {
+                    const raw = fallbackObj[k];
+                    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+                        return {
+                            key: k,
+                            label: String(raw.label || '').trim(),
+                            val: String(raw.isi || '').trim(),
+                            status: String(raw.status || '').trim().toLowerCase(),
+                            fotoList: Array.isArray(raw.foto_list) ? raw.foto_list : null
+                        };
+                    }
+                    return { key: k, label: '', val: String(raw || '').trim(), status: '', fotoList: null };
+                }).filter(x => x.key);
+            }
+            return [];
+        }
+
+        function applyBeranda(b, itemsList) {
+            const entries = normalizeKvItems(itemsList, b);
+            const activeMap = {};
+            entries.forEach(e => {
+                if (isFieldActive(e.status) && e.val !== '') {
+                    activeMap[e.key.toLowerCase()] = e;
+                }
+            });
+
+            // Hero Badge, Judul, Deskripsi
+            const badgeEl = $('cms-hero-badge');
+            const badgeEntry = activeMap['hero_badge'];
+            if (badgeEl) {
+                if (badgeEntry) {
+                    badgeEl.textContent = badgeEntry.val;
+                    badgeEl.classList.remove('hidden');
+                } else {
+                    badgeEl.classList.add('hidden');
                 }
             }
-            const cleanVal = val !== undefined && val !== null ? String(val).trim() : '';
-            const cleanStatus = status !== undefined && status !== null ? String(status).trim().toLowerCase() : '';
-            return { val: cleanVal, status: cleanStatus };
-        }
 
-        function isFieldActive(status, defaultWhenBlank = true) {
-            if (!status) return defaultWhenBlank;
-            return !['nonaktif', 'non-aktif', 'non aktif', 'tidak aktif', 'off', 'false', '0', 'hide'].includes(status);
-        }
-
-        function applyBeranda(b, statusMap, itemsList) {
-            if (!b) return;
-            const reveal = (id, key) => {
+            const revealHero = (id, keyLow) => {
                 const el = $(id);
                 if (!el) return;
-                const { val } = parseCmsField(b, key, statusMap);
-                if (val !== '') el.textContent = val;
-                el.classList.remove('opacity-0');
-                el.style.opacity = '1';
+                const entry = activeMap[keyLow];
+                if (entry) {
+                    el.textContent = entry.val;
+                    el.classList.remove('hidden', 'opacity-0');
+                    el.style.opacity = '1';
+                } else {
+                    el.classList.add('hidden');
+                }
             };
-            reveal('cms-hero-judul', 'Hero_Judul');
-            reveal('cms-hero-deskripsi', 'Hero_Deskripsi');
-            const akr = parseCmsField(b, 'Stat_Akreditasi', statusMap);
-            if (akr.val) $('cms-stat-akreditasi').textContent = akr.val;
-            reveal('cms-visi', 'Visi');
-            visiWordsRendered = false;
-            renderVisiWords();
+            revealHero('cms-hero-judul', 'hero_judul');
+            revealHero('cms-hero-deskripsi', 'hero_deskripsi');
 
-            const email = parseCmsField(b, 'Email_TU', statusMap);
+            // Quick Stats Bar (semua kunci Stat_* yang aktif & ada isi)
+            const statsSection = $('stats-section');
+            const statsGrid = $('cms-stats-grid');
+            const statEntries = entries.filter(e => /^stat_/i.test(e.key) && isFieldActive(e.status) && e.val !== '');
+            if (statsSection && statsGrid) {
+                if (!statEntries.length) {
+                    statsSection.classList.add('hidden');
+                } else {
+                    const colClass = statEntries.length === 1
+                        ? 'grid-cols-1'
+                        : statEntries.length === 2
+                            ? 'grid-cols-2'
+                            : statEntries.length === 3
+                                ? 'grid-cols-1 sm:grid-cols-3'
+                                : 'grid-cols-2 md:grid-cols-4';
+                    statsGrid.className = `bg-white rounded-2xl shadow-lg border border-slate-100 p-6 grid ${colClass} gap-6 text-center`;
+                    statsGrid.innerHTML = statEntries.map(st => {
+                        const lbl = st.label || st.key.replace(/^stat_/i, '').replace(/_/g, ' ');
+                        return `<div>
+                            <div class="text-2xl md:text-3xl font-extrabold text-blue-800">${esc(st.val)}</div>
+                            <div class="text-xs md:text-sm text-slate-500 font-medium mt-1">${esc(lbl)}</div>
+                        </div>`;
+                    }).join('');
+                    statsSection.classList.remove('hidden');
+                }
+            }
+
+            // Visi
+            const visiWrap = $('cms-visi-wrap');
+            const visiEl = $('cms-visi');
+            const visiEntry = activeMap['visi'];
+            if (visiWrap && visiEl) {
+                if (visiEntry) {
+                    visiEl.textContent = visiEntry.val;
+                    visiEl.classList.remove('opacity-0');
+                    visiEl.style.opacity = '1';
+                    visiWrap.classList.remove('hidden');
+                    visiWordsRendered = false;
+                    renderVisiWords();
+                } else {
+                    visiWrap.classList.add('hidden');
+                }
+            }
+
+            // Kontak Email & Telepon
+            const emailEntry = activeMap['email_tu'];
             const emailWrap = $('cms-email-wrap');
             if (emailWrap) {
-                const showEmail = isFieldActive(email.status, true);
-                emailWrap.classList.toggle('hidden', !showEmail);
-                if (showEmail && email.val) {
+                emailWrap.classList.toggle('hidden', !emailEntry);
+                if (emailEntry) {
                     const a = $('cms-email-tu');
-                    a.textContent = email.val;
-                    a.href = 'mailto:' + email.val;
+                    a.textContent = emailEntry.val;
+                    a.href = 'mailto:' + emailEntry.val;
                 }
             }
 
-            const telp = parseCmsField(b, 'Telepon_TU', statusMap);
+            const telpEntry = activeMap['telepon_tu'];
             const telpWrap = $('cms-telepon-wrap');
             if (telpWrap) {
-                const showTelp = telp.status ? isFieldActive(telp.status, false) : false;
-                telpWrap.classList.toggle('hidden', !showTelp || !telp.val);
-                if (showTelp && telp.val) {
+                telpWrap.classList.toggle('hidden', !telpEntry);
+                if (telpEntry) {
                     const a = $('cms-telepon-tu');
-                    a.textContent = telp.val;
-                    a.href = 'tel:' + telp.val.replace(/[^\d+]/g, '');
+                    a.textContent = telpEntry.val;
+                    a.href = 'tel:' + telpEntry.val.replace(/[^\d+]/g, '');
                 }
             }
 
+            // Sosial Media & Kontak Dinamis Lainnya
             const socialWrap = $('cms-social-wrap');
             const contactList = $('cms-contact-list');
-            const RESERVED = new Set(['hero_judul', 'hero_deskripsi', 'stat_akreditasi', 'visi', 'email_tu', 'telepon_tu']);
-
-            const entries = Array.isArray(itemsList) && itemsList.length
-                ? itemsList.map(it => ({
-                    key: String(it.kunci || '').trim(),
-                    val: String(it.isi || '').trim(),
-                    status: String(it.status || '').trim().toLowerCase()
-                }))
-                : Object.keys(b)
-                    .filter(k => !/_status$/i.test(k) && !/^status_/i.test(k))
-                    .map(k => {
-                        const p = parseCmsField(b, k, statusMap);
-                        return { key: k, val: p.val, status: p.status };
-                    });
+            const RESERVED = new Set(['hero_badge', 'hero_judul', 'hero_deskripsi', 'visi', 'email_tu', 'telepon_tu']);
 
             if (socialWrap) {
                 const socialButtons = [];
                 entries.forEach(({ key, val, status }) => {
                     const low = key.toLowerCase();
                     if (!SOCIAL_ICONS[low]) return;
-                    if (!isFieldActive(status, true) || !val) return;
+                    if (!isFieldActive(status) || !val) return;
                     const cfg = SOCIAL_ICONS[low];
                     const href = cfg.buildUrl(val);
                     socialButtons.push(`
@@ -807,34 +875,100 @@
                         </a>
                     `);
                 });
-                if (socialButtons.length) {
-                    socialWrap.innerHTML = socialButtons.join('');
-                    socialWrap.classList.remove('hidden');
-                } else {
-                    const ig = parseCmsField(b, 'Instagram', statusMap);
-                    if (!isFieldActive(ig.status, true)) socialWrap.classList.add('hidden');
-                }
+                socialWrap.innerHTML = socialButtons.join('');
+                socialWrap.classList.toggle('hidden', !socialButtons.length);
             }
 
             if (contactList) {
                 contactList.querySelectorAll('[data-dynamic-contact]').forEach(el => el.remove());
-                entries.forEach(({ key, val, status }) => {
+                entries.forEach(({ key, label, val, status }) => {
                     const low = key.toLowerCase();
-                    if (RESERVED.has(low) || SOCIAL_ICONS[low]) return;
-                    if (!isFieldActive(status, false) || !val) return;
-                    const label = key.replace(/_/g, ' ');
+                    if (RESERVED.has(low) || /^stat_/i.test(low) || SOCIAL_ICONS[low]) return;
+                    if (!isFieldActive(status) || !val) return;
+                    const displayLabel = label || key.replace(/_/g, ' ');
                     const li = document.createElement('li');
                     li.setAttribute('data-dynamic-contact', '1');
                     if (/^https?:\/\//i.test(val)) {
-                        li.innerHTML = `${esc(label)}: <a href="${esc(val)}" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">${esc(val.replace(/^https?:\/\//i, ''))}</a>`;
+                        li.innerHTML = `${esc(displayLabel)}: <a href="${esc(val)}" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">${esc(val.replace(/^https?:\/\//i, ''))}</a>`;
                     } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-                        li.innerHTML = `${esc(label)}: <a href="mailto:${esc(val)}" class="hover:text-white hover:underline">${esc(val)}</a>`;
+                        li.innerHTML = `${esc(displayLabel)}: <a href="mailto:${esc(val)}" class="hover:text-white hover:underline">${esc(val)}</a>`;
                     } else {
-                        li.textContent = `${label}: ${val}`;
+                        li.textContent = `${displayLabel}: ${val}`;
                     }
                     contactList.appendChild(li);
                 });
             }
+        }
+
+        function applyProfil(profilObj, profilItems) {
+            const section = $('profil');
+            const judulEl = $('cms-profil-judul');
+            const paraWrap = $('cms-profil-paragraphs');
+            const infoWrap = $('cms-profil-info');
+            const textCol = $('cms-profil-text-col');
+            if (!section) return;
+
+            const entries = normalizeKvItems(profilItems, profilObj);
+            const activeEntries = entries.filter(e => isFieldActive(e.status) && e.val !== '');
+
+            if (!activeEntries.length) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            const judulEntry = activeEntries.find(e => e.key.toLowerCase() === 'judul');
+            if (judulEl) {
+                if (judulEntry) {
+                    judulEl.textContent = judulEntry.val;
+                    judulEl.classList.remove('hidden');
+                } else {
+                    judulEl.classList.add('hidden');
+                }
+            }
+
+            const paragraphs = activeEntries.filter(e => /^paragraf_/i.test(e.key));
+            if (paraWrap) {
+                paraWrap.innerHTML = paragraphs.map(p =>
+                    `<p class="text-slate-600 leading-relaxed mb-4">${esc(p.val)}</p>`
+                ).join('');
+            }
+
+            const infos = activeEntries.filter(e => /^info_/i.test(e.key));
+            if (infoWrap) {
+                if (infos.length) {
+                    infoWrap.className = `grid ${infos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm mt-5`;
+                    infoWrap.innerHTML = infos.map(inf => {
+                        const lbl = inf.label || inf.key.replace(/^info_/i, '').replace(/_/g, ' ');
+                        return `<div>
+                            <span class="text-slate-500 text-xs block">${esc(lbl)}</span>
+                            <span class="font-bold text-slate-900">${esc(inf.val)}</span>
+                        </div>`;
+                    }).join('');
+                } else {
+                    infoWrap.classList.add('hidden');
+                }
+            }
+
+            const sliderEntry = activeEntries.find(e => e.key.toLowerCase() === 'foto_slider');
+            let photos = [];
+            if (sliderEntry) {
+                const rawList = Array.isArray(sliderEntry.fotoList) && sliderEntry.fotoList.length
+                    ? sliderEntry.fotoList
+                    : sliderEntry.val.split(/[\r\n,|]+|\s+(?=https?:\/\/)/i);
+                photos = rawList.map(normalizeClientDriveUrl).filter(isImgSrc);
+            }
+
+            initProfilSlider(photos);
+
+            if (textCol) {
+                if (photos.length) {
+                    textCol.className = '';
+                } else {
+                    textCol.className = 'lg:col-span-2 max-w-3xl mx-auto w-full';
+                }
+            }
+
+            section.classList.remove('hidden');
         }
 
         function showState(html) {
@@ -909,220 +1043,30 @@
             $('loading').classList.add('hidden'); box.classList.remove('hidden');
         }
 
-        async function loadWebData() {
-            const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
-            try {
-                const res = await fetch(API_URL, { signal: ctrl.signal });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const result = await res.json();
-                applyBeranda(result.beranda, result.beranda_status || result.status, result.beranda_items);
-                renderNews(Array.isArray(result.pengumuman) ? result.pengumuman : []);
-            } catch (err) {
-                console.error("Gagal mengambil data:", err);
-                applyBeranda({});
-                showState('<p class="text-red-500 font-semibold">Gagal memuat pengumuman.</p><button id="retry" type="button" class="mt-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold px-4 py-2 rounded-lg transition">Coba lagi</button>');
-                $('retry').onclick = () => { $('news-state').classList.add('hidden'); $('loading').classList.remove('hidden'); loadWebData(); };
-            } finally { clearTimeout(timer); }
+        // 4b. Prestasi Siswa (100% dari Sheet Prestasi + Inline SVG Default Avatar + Animated Medal)
+        function createDefaultAvatarSvgMarkup() {
+            return `<svg class="w-full h-full" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="20" r="20" fill="#cbd5e1"/>
+                <circle cx="20" cy="14.5" r="6.5" fill="#f8fafc"/>
+                <path d="M8.5 35C9.8 28.2 14.3 25 20 25C25.7 25 30.2 28.2 31.5 35" fill="#f8fafc"/>
+            </svg>`;
         }
 
-        // 5. Status layanan TU (WIB, Senin-Jumat 07.00-15.00)
-        function updateOpenStatus() {
-            const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
-                .formatToParts(new Date()).map(x => [x.type, x.value]));
-            const open = !['Sat', 'Sun'].includes(p.weekday) && +p.hour >= 7 && +p.hour < 15;
-            const el = $('open-status');
-            el.className = `mt-3 inline-flex items-center gap-2 text-xs font-semibold rounded-full px-3 py-1 ${open ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'}`;
-            el.innerHTML = `<span class="w-2 h-2 rounded-full ${open ? 'bg-emerald-400' : 'bg-slate-500'}"></span>${open ? 'Sedang buka' : 'Sedang tutup'}`;
+        function getStudentAvatarHtml(item) {
+            const rawUrl = (item?.link_gambar || item?.Link_Gambar || item?.foto || item?.Foto || '').toString().trim();
+            const photoUrl = rawUrl ? normalizeClientDriveUrl(rawUrl) : '';
+            const validPhoto = photoUrl && isImgSrc(photoUrl);
+            const titleText = item?.nama ? `Foto prestasi: ${item.nama}` : 'Foto siswa berprestasi';
+
+            return `
+                <span class="avatar-badge inline-flex items-center justify-center w-11 h-11 rounded-full bg-slate-200 ring-2 ring-slate-200/90 group-hover:ring-blue-300 shrink-0"
+                      title="${esc(titleText)}">
+                    ${validPhoto
+                        ? `<img data-avatar-fb src="${esc(photoUrl)}" alt="${esc(item?.nama || 'Siswa berprestasi')}" loading="lazy" class="w-full h-full object-cover object-top">`
+                        : createDefaultAvatarSvgMarkup()}
+                </span>
+            `;
         }
-        updateOpenStatus();
-        setInterval(updateOpenStatus, 60000);
-
-        // 6. Efek scroll: helper + hero
-        const scrollFns = []; let scrollTick = false;
-        const onScroll = fn => { scrollFns.push(fn); fn(); };
-        addEventListener('scroll', () => {
-            if (scrollTick) return; scrollTick = true;
-            requestAnimationFrame(() => { scrollFns.forEach(f => f()); scrollTick = false; });
-        }, { passive: true });
-        addEventListener('resize', () => scrollFns.forEach(f => f()));
-        const clamp01 = v => Math.min(1, Math.max(0, v));
-
-        (function heroFx() {
-            if (reduceMotion) return;
-            const hero = $('beranda'), img = $('hero-img'), content = $('hero-content'), dim = $('hero-dim'), hint = $('hero-scroll');
-            onScroll(() => {
-                const p = clamp01(scrollY / hero.offsetHeight);
-                if (img) img.style.transform = `scale(${1 + p * .25})`;
-                dim.style.opacity = p * .6;
-                content.style.opacity = Math.max(0, 1 - p * 1.5);
-                content.style.transform = `translateY(${p * 70}px) scale(${1 - p * .06})`;
-                hint.style.opacity = Math.max(0, 1 - p * 5);
-            });
-        })();
-
-        // 6b. Daftar Prestasi SDN Pluit 03
-        const PRESTASI_DATA = [
-            {
-                        "no": 1,
-                        "bulan": "September 2026",
-                        "nama": "Kejuaraan Pencak Silat Piala Walikota Administrasi Jakarta Utara Ke-4",
-                        "kategori": "Juara 1 Usia Dini 2 Putri Kelas F (36–38 KG) Pool 3",
-                        "penyelenggara": "Provinsi",
-                        "bidang": "Pencak Silat"
-            },
-            {
-                        "no": 2,
-                        "bulan": "September 2026",
-                        "nama": "Kejuaraan Pencak Silat Piala Walikota Administrasi Jakarta Utara Ke-4",
-                        "kategori": "Juara 2 Usia Dini 2 Putri Kelas F (36–38 KG) Pool 2",
-                        "penyelenggara": "Provinsi",
-                        "bidang": "Pencak Silat"
-            },
-            {
-                        "no": 3,
-                        "bulan": "Agustus 2026",
-                        "nama": "Pesta Besar Siaga (PBS)",
-                        "kategori": "Juara Harapan III Putri & Terbaik Pos PUPK Putri (Winda, Yuli, Alin, Shanum) • Terbaik Pos PUPK Putra (Azhar Madi, Aqil)",
-                        "penyelenggara": "Kwaran Penjaringan",
-                        "bidang": "Pramuka Siaga"
-            },
-            {
-                        "no": 4,
-                        "bulan": "Juli 2026",
-                        "nama": "FORBASI Jakarta Utara",
-                        "kategori": "Juara 3 Paskibra – Chinse Rhaisa Adibah, Hamdan Defandryan, Batrisyia Naura Syaza",
-                        "penyelenggara": "Kejurda DKI",
-                        "bidang": "Paskibra & Baris-Berbaris"
-            },
-            {
-                        "no": 5,
-                        "bulan": "Juni 2026",
-                        "nama": "Puspresnas / BPTI O2SN Jenjang SD",
-                        "kategori": "Juara 3 Renang Putra – Tubagus Fatihur Rohman",
-                        "penyelenggara": "Sudin Jakarta Utara",
-                        "bidang": "Olahraga"
-            },
-            {
-                        "no": 6,
-                        "bulan": "Juni 2026",
-                        "nama": "KEF Jenjang SD",
-                        "kategori": "Juara 2 Spelling Bee – Latif Akmal El Azzam",
-                        "penyelenggara": "Sudin Jakarta Utara",
-                        "bidang": "Akademik & Bahasa"
-            },
-            {
-                        "no": 7,
-                        "bulan": "Mei 2026",
-                        "nama": "FLS3N Jenjang SD",
-                        "kategori": "Juara 3 Mendongeng – Elmira Rubby Assyafana",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Seni & Budaya"
-            },
-            {
-                        "no": 8,
-                        "bulan": "Mei 2026",
-                        "nama": "FLS3N Jenjang SD",
-                        "kategori": "Juara 3 Menulis Cerita – Arasy Crsytaline Azizah",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Seni & Budaya"
-            },
-            {
-                        "no": 9,
-                        "bulan": "Mei 2026",
-                        "nama": "FLS3N Jenjang SD",
-                        "kategori": "Juara 2 Tari – Try Wulandara, Citra Ainun Mahya, Rizky Mawaddah Rahmah",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Seni & Budaya"
-            },
-            {
-                        "no": 10,
-                        "bulan": "Mei 2026",
-                        "nama": "FLS3N Jenjang SD",
-                        "kategori": "Juara 3 Tari – Try Wulandara, Citra Ainun Mahya, Rizky Mawaddah Rahmah",
-                        "penyelenggara": "Sudin Jakarta Utara",
-                        "bidang": "Seni & Budaya"
-            },
-            {
-                        "no": 11,
-                        "bulan": "Mei 2026",
-                        "nama": "Puspresnas / BPTI O2SN Jenjang SD",
-                        "kategori": "Juara 1 Pencak Silat Putri – Adeeva Afsheen Myesha",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Olahraga"
-            },
-            {
-                        "no": 12,
-                        "bulan": "Mei 2026",
-                        "nama": "Puspresnas / BPTI O2SN Jenjang SD",
-                        "kategori": "Juara 1 Pencak Silat Putra – Ardiansyah Pangestu",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Olahraga"
-            },
-            {
-                        "no": 13,
-                        "bulan": "Mei 2026",
-                        "nama": "Puspresnas / BPTI O2SN Jenjang SD",
-                        "kategori": "Juara 2 Kids Atletik Putri – Adeeva Myesha Orli",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Olahraga"
-            },
-            {
-                        "no": 14,
-                        "bulan": "Mei 2026",
-                        "nama": "Puspresnas / BPTI O2SN Jenjang SD",
-                        "kategori": "Juara 2 Renang Putra – Tubagus Fatihur Rohman",
-                        "penyelenggara": "Kecamatan Penjaringan",
-                        "bidang": "Olahraga"
-            },
-            {
-                        "no": 15,
-                        "bulan": "Maret 2026",
-                        "nama": "Ramadhan Ceria",
-                        "kategori": "Juara 3 Lomba Dacil – Nazeera",
-                        "penyelenggara": "Sudin Jakarta Utara",
-                        "bidang": "Keagamaan & Seni"
-            },
-            {
-                        "no": 16,
-                        "bulan": "Maret 2026",
-                        "nama": "Ramadhan Ceria",
-                        "kategori": "Juara 3 Lomba Azan – Abidzar",
-                        "penyelenggara": "Sudin Jakarta Utara",
-                        "bidang": "Keagamaan & Seni"
-            },
-            {
-                        "no": 17,
-                        "bulan": "Oktober 2025",
-                        "nama": "Kejuaraan Beladiri Pelajar Kota Administrasi Jakarta Utara Tahun 2025",
-                        "kategori": "Juara 1 Kategori Tanding SD Putri Kelas B Pool I",
-                        "penyelenggara": "Kota",
-                        "bidang": "Beladiri"
-            },
-            {
-                        "no": 18,
-                        "bulan": "Mei 2025",
-                        "nama": "Kejuaraan Pelajar Jakarta Utara ke-7 (KPJU 7)",
-                        "kategori": "Juara 1 Seni Tunggal Putra SD",
-                        "penyelenggara": "Provinsi",
-                        "bidang": "Pencak Silat"
-            },
-            {
-                        "no": 19,
-                        "bulan": "Mei 2025",
-                        "nama": "Kejuaraan Pelajar Jakarta Utara ke-7 (KPJU 7)",
-                        "kategori": "Juara 2 Tanding Kelas F Putri (36 Kg–38 Kg) Tingkat SD POOL 1",
-                        "penyelenggara": "Provinsi",
-                        "bidang": "Pencak Silat"
-            },
-            {
-                        "no": 20,
-                        "bulan": "Mei 2025",
-                        "nama": "Kejuaraan Pelajar Jakarta Utara ke-7 (KPJU 7)",
-                        "kategori": "Juara 2 Tanding Kelas G Putri (38 Kg–40 Kg) Tingkat SD POOL 1",
-                        "penyelenggara": "Provinsi",
-                        "bidang": "Pencak Silat"
-            }
-];
 
         function getMedalSvg(kategoriText, noItem) {
             const t = (kategoriText || '').toLowerCase();
@@ -1197,23 +1141,61 @@
             `;
         }
 
-        (function initPrestasi() {
+        function renderPrestasi(rawList) {
             const filtersEl = $('prestasi-filters');
             const gridEl = $('prestasi-grid');
             const counterEl = $('prestasi-counter');
+            const loadingEl = $('prestasi-loading');
+            const stateEl = $('prestasi-state');
             const toggleWrap = $('prestasi-toggle-wrap');
             const toggleBtn = $('btn-toggle-prestasi');
             const toggleLabel = $('btn-prestasi-label');
             const toggleArrow = $('btn-prestasi-arrow');
             if (!filtersEl || !gridEl) return;
 
+            loadingEl?.classList.add('hidden');
+
+            const items = (Array.isArray(rawList) ? rawList : [])
+                .map((it, idx) => ({
+                    no: it.no ?? it.No ?? (idx + 1),
+                    bulan: String(it.bulan ?? it.Bulan ?? '').trim(),
+                    nama: String(it.nama ?? it.Nama ?? '').trim(),
+                    kategori: String(it.kategori ?? it.Kategori ?? '').trim(),
+                    penyelenggara: String(it.penyelenggara ?? it.Penyelenggara ?? '').trim(),
+                    bidang: String(it.bidang ?? it.Bidang ?? '').trim(),
+                    link_gambar: String(it.link_gambar ?? it.Link_Gambar ?? it.foto ?? it.Foto ?? '').trim(),
+                    status: String(it.status ?? it.Status ?? '').trim().toLowerCase()
+                }))
+                .filter(it => it.nama && isFieldActive(it.status));
+
+            if (!items.length) {
+                filtersEl.classList.add('hidden');
+                gridEl.classList.add('hidden');
+                toggleWrap?.classList.add('hidden');
+                if (counterEl) counterEl.textContent = 'Belum ada prestasi yang ditampilkan.';
+                if (stateEl) {
+                    stateEl.textContent = 'Belum ada data prestasi yang ditampilkan.';
+                    stateEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            stateEl?.classList.add('hidden');
+            gridEl.classList.remove('hidden');
+
             const PREVIEW_LIMIT = 3;
-            const categories = ['Semua', ...new Set(PRESTASI_DATA.map(item => item.bidang))];
+            const bidangValues = [...new Set(items.map(item => item.bidang).filter(Boolean))];
+            const categories = ['Semua', ...bidangValues];
             let activeCat = 'Semua';
             let expanded = false;
             let renderSeq = 0;
 
             function renderFilters() {
+                if (bidangValues.length <= 1) {
+                    filtersEl.classList.add('hidden');
+                    return;
+                }
+                filtersEl.classList.remove('hidden');
                 filtersEl.innerHTML = categories.map(cat => {
                     const active = cat === activeCat;
                     return `<button type="button" data-cat="${esc(cat)}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
@@ -1228,8 +1210,8 @@
                 renderSeq++;
                 const seq = renderSeq;
                 const allMatching = activeCat === 'Semua'
-                    ? PRESTASI_DATA
-                    : PRESTASI_DATA.filter(item => item.bidang === activeCat);
+                    ? items
+                    : items.filter(item => item.bidang === activeCat);
 
                 const showAll = expanded || allMatching.length <= PREVIEW_LIMIT;
                 const visibleRows = showAll ? allMatching : allMatching.slice(0, PREVIEW_LIMIT);
@@ -1252,29 +1234,39 @@
                     }
                 }
 
-                gridEl.innerHTML = visibleRows.map((item, idx) => `
+                gridEl.innerHTML = visibleRows.map((item, idx) => {
+                    const metaLine = [item.bulan, item.penyelenggara].filter(Boolean).join(' • ');
+                    const nomorStr = String(item.no).padStart(2, '0');
+                    return `
                     <article style="--d:${Math.min(idx, 8)}" class="ach-card group relative bg-white rounded-2xl border border-slate-200/80 p-5 hover:border-blue-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-2.5">
                                 <div class="min-w-0">
-                                    <div class="text-[11px] font-bold text-blue-700">${esc(item.bidang)}</div>
-                                    <div class="text-[11px] font-semibold text-slate-400 mt-0.5">${esc(item.bulan)} &bull; ${esc(item.penyelenggara)}</div>
+                                    ${item.bidang ? `<div class="text-[11px] font-bold text-blue-700">${esc(item.bidang)}</div>` : ''}
+                                    ${metaLine ? `<div class="text-[11px] font-semibold text-slate-400 mt-0.5">${esc(metaLine)}</div>` : ''}
                                 </div>
-                                ${getMedalSvg(item.kategori, item.no)}
+                                <div class="flex items-center gap-2 shrink-0">
+                                    ${getStudentAvatarHtml(item)}
+                                    ${getMedalSvg(item.kategori, `${item.no}_${idx}`)}
+                                </div>
                             </div>
                             <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-800 transition-colors leading-snug mb-1.5">
                                 ${esc(item.nama)}
                             </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                ${esc(item.kategori)}
-                            </p>
+                            ${item.kategori ? `<p class="text-sm text-slate-600 leading-relaxed">${esc(item.kategori)}</p>` : ''}
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-slate-100/80 flex items-center justify-between text-[11px] text-slate-400">
                             <span>SDN Pluit 03</span>
-                            <span class="font-semibold text-slate-500">#${String(item.no).padStart(2, '0')}</span>
+                            <span class="font-semibold text-slate-500">#${esc(nomorStr)}</span>
                         </div>
-                    </article>
-                `).join('');
+                    </article>`;
+                }).join('');
+
+                gridEl.querySelectorAll('img[data-avatar-fb]').forEach(img => {
+                    img.addEventListener('error', () => {
+                        img.outerHTML = createDefaultAvatarSvgMarkup();
+                    }, { once: true });
+                });
 
                 requestAnimationFrame(() => {
                     if (seq !== renderSeq) return;
@@ -1286,25 +1278,88 @@
                 });
             }
 
-            filtersEl.addEventListener('click', e => {
+            filtersEl.onclick = e => {
                 const btn = e.target.closest('[data-cat]');
                 if (!btn) return;
                 activeCat = btn.dataset.cat;
                 expanded = false;
                 renderFilters();
                 renderCards();
-            });
+            };
 
-            toggleBtn?.addEventListener('click', () => {
-                expanded = !expanded;
-                renderCards();
-                if (!expanded) {
-                    $('prestasi')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-                }
-            });
+            if (toggleBtn) {
+                toggleBtn.onclick = () => {
+                    expanded = !expanded;
+                    renderCards();
+                    if (!expanded) {
+                        $('prestasi')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                    }
+                };
+            }
 
             renderFilters();
             renderCards();
+        }
+
+        async function loadWebData() {
+            const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
+            try {
+                const res = await fetch(API_URL, { signal: ctrl.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const result = await res.json();
+                applyBeranda(result.beranda, result.beranda_items);
+                applyProfil(result.profil, result.profil_items);
+                renderPrestasi(Array.isArray(result.prestasi) ? result.prestasi : []);
+                renderNews(Array.isArray(result.pengumuman) ? result.pengumuman : []);
+            } catch (err) {
+                console.error("Gagal mengambil data:", err);
+                applyBeranda({}, []);
+                applyProfil({}, []);
+                renderPrestasi([]);
+                showState('<p class="text-red-500 font-semibold">Gagal memuat data dari server.</p><button id="retry" type="button" class="mt-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold px-4 py-2 rounded-lg transition">Coba lagi</button>');
+                $('retry').onclick = () => {
+                    $('news-state').classList.add('hidden');
+                    $('loading').classList.remove('hidden');
+                    $('prestasi-state')?.classList.add('hidden');
+                    $('prestasi-loading')?.classList.remove('hidden');
+                    loadWebData();
+                };
+            } finally { clearTimeout(timer); }
+        }
+
+        // 5. Status layanan TU (WIB, Senin-Jumat 07.00-15.00)
+        function updateOpenStatus() {
+            const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
+                .formatToParts(new Date()).map(x => [x.type, x.value]));
+            const open = !['Sat', 'Sun'].includes(p.weekday) && +p.hour >= 7 && +p.hour < 15;
+            const el = $('open-status');
+            el.className = `mt-3 inline-flex items-center gap-2 text-xs font-semibold rounded-full px-3 py-1 ${open ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'}`;
+            el.innerHTML = `<span class="w-2 h-2 rounded-full ${open ? 'bg-emerald-400' : 'bg-slate-500'}"></span>${open ? 'Sedang buka' : 'Sedang tutup'}`;
+        }
+        updateOpenStatus();
+        setInterval(updateOpenStatus, 60000);
+
+        // 6. Efek scroll: helper + hero
+        const scrollFns = []; let scrollTick = false;
+        const onScroll = fn => { scrollFns.push(fn); fn(); };
+        addEventListener('scroll', () => {
+            if (scrollTick) return; scrollTick = true;
+            requestAnimationFrame(() => { scrollFns.forEach(f => f()); scrollTick = false; });
+        }, { passive: true });
+        addEventListener('resize', () => scrollFns.forEach(f => f()));
+        const clamp01 = v => Math.min(1, Math.max(0, v));
+
+        (function heroFx() {
+            if (reduceMotion) return;
+            const hero = $('beranda'), img = $('hero-img'), content = $('hero-content'), dim = $('hero-dim'), hint = $('hero-scroll');
+            onScroll(() => {
+                const p = clamp01(scrollY / hero.offsetHeight);
+                if (img) img.style.transform = `scale(${1 + p * .25})`;
+                dim.style.opacity = p * .6;
+                content.style.opacity = Math.max(0, 1 - p * 1.5);
+                content.style.transform = `translateY(${p * 70}px) scale(${1 - p * .06})`;
+                hint.style.opacity = Math.max(0, 1 - p * 5);
+            });
         })();
 
         // 7. Visi & Misi: full screen sticky + zoom in/out awal & akhir
