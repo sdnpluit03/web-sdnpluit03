@@ -131,6 +131,24 @@
         }
         .news-carousel::-webkit-scrollbar { display: none; }
         .news-slide { flex: 0 0 100%; scroll-snap-align: start; }
+        .profil-gallery {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .profil-gallery::-webkit-scrollbar { display: none; }
+        .profil-slide { flex: 0 0 100%; scroll-snap-align: start; }
+        .profil-thumbs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .profil-thumbs::-webkit-scrollbar { display: none; }
         :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
@@ -272,30 +290,35 @@
         </div>
     </section>
 
-    <!-- PROFIL & SLIDER FOTO SEKOLAH (100% DARI SHEET PROFIL) -->
+    <!-- PROFIL & GALERI FOTO MELEBAR (100% DARI SHEET PROFIL) -->
     <section id="profil" class="hidden bg-white border-y border-slate-200 py-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
-            <!-- Slider Foto Dinamis -->
-            <div id="school-slider" class="hidden relative rounded-2xl overflow-hidden shadow-md bg-slate-100 aspect-video group">
-                <div id="slider-track" class="flex h-full transition-transform duration-500 ease-in-out"></div>
-
-                <button id="prev-slide" type="button" aria-label="Foto sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
-                    &#10094;
-                </button>
-                <button id="next-slide" type="button" aria-label="Foto berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-black/45 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100">
-                    &#10095;
-                </button>
-
-                <div id="slider-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-sm"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <!-- Teks Sejarah & Identitas Sekolah (Atas - Lebar) -->
+            <div id="cms-profil-text-col" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-8">
+                    <span class="text-blue-700 font-bold text-sm uppercase tracking-wider">Tentang Kami</span>
+                    <h2 id="cms-profil-judul" class="hidden text-3xl font-extrabold text-slate-900 mt-1 mb-5"></h2>
+                    <div id="cms-profil-paragraphs"></div>
+                </div>
+                <div id="cms-profil-info" class="hidden lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-sm"></div>
             </div>
 
-            <!-- Teks Sejarah & Identitas Sekolah Dinamis -->
-            <div id="cms-profil-text-col">
-                <span class="text-blue-700 font-bold text-sm uppercase tracking-wider">Tentang Kami</span>
-                <h2 id="cms-profil-judul" class="hidden text-3xl font-extrabold text-slate-900 mt-1 mb-5"></h2>
-                <div id="cms-profil-paragraphs"></div>
-                <div id="cms-profil-info" class="hidden grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm mt-5"></div>
+            <!-- Galeri Foto Melebar + Strip Thumbnail (Bawah) -->
+            <div id="school-slider" class="hidden space-y-3">
+                <div class="relative rounded-2xl overflow-hidden shadow-md bg-slate-950 group">
+                    <div id="slider-track" class="profil-gallery"></div>
+
+                    <button id="prev-slide" type="button" aria-label="Foto sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/55 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-85 group-hover:opacity-100">
+                        &#10094;
+                    </button>
+                    <button id="next-slide" type="button" aria-label="Foto berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-black/55 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-85 group-hover:opacity-100">
+                        &#10095;
+                    </button>
+
+                    <div id="slider-counter" class="hidden absolute bottom-3 left-3 bg-black/65 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm"></div>
+                    <div id="slider-dots" class="hidden absolute bottom-3 right-3 flex gap-2 bg-black/35 px-3 py-1.5 rounded-full backdrop-blur-sm"></div>
+                </div>
+                <div id="slider-thumbs" class="profil-thumbs hidden"></div>
             </div>
         </div>
     </section>
@@ -451,19 +474,21 @@
         menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
         mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
-        // 2. Slider foto dinamis di bagian Profil
-        let sliderTimer = null;
+        // 2. Galeri foto melebar (scroll-snap + thumbnail strip) di bagian Profil
+        let profilAutoTimer = null;
         function initProfilSlider(photoList) {
             const sliderEl = $('school-slider');
             const track = $('slider-track');
             const dotsEl = $('slider-dots');
+            const thumbsEl = $('slider-thumbs');
+            const counterEl = $('slider-counter');
             const prevBtn = $('prev-slide');
             const nextBtn = $('next-slide');
-            if (!sliderEl || !track || !dotsEl) return;
+            if (!sliderEl || !track || !dotsEl || !thumbsEl) return;
 
-            if (sliderTimer) {
-                clearInterval(sliderTimer);
-                sliderTimer = null;
+            if (profilAutoTimer) {
+                clearInterval(profilAutoTimer);
+                profilAutoTimer = null;
             }
 
             if (!Array.isArray(photoList) || !photoList.length) {
@@ -471,63 +496,101 @@
                 return;
             }
 
-            const total = photoList.length;
-            let currentSlide = 0, hovering = false, lastTouch = 0;
-
             track.innerHTML = photoList.map((src, i) => `
-                <div class="min-w-full h-full bg-slate-200 flex items-center justify-center">
-                    <img src="${esc(src)}" alt="SDN Pluit 03 - Foto ${i + 1}" ${i === 0 ? '' : 'loading="lazy"'} class="w-full h-full object-cover"
-                         onerror="this.outerHTML='<span class=\\'text-slate-500 text-sm font-medium\\'>Foto tidak tersedia</span>'">
+                <div class="profil-slide aspect-[16/9] sm:aspect-[21/9] bg-slate-950 flex items-center justify-center">
+                    <img src="${esc(src)}" alt="SDN Pluit 03 - Foto ${i + 1}" ${i === 0 ? '' : 'loading="lazy"'} decoding="async"
+                         class="w-full h-full object-cover"
+                         onerror="this.closest('.profil-slide')?.remove()">
                 </div>
             `).join('');
 
-            const hasMultiple = total > 1;
-            prevBtn?.classList.toggle('hidden', !hasMultiple);
-            nextBtn?.classList.toggle('hidden', !hasMultiple);
-            dotsEl.classList.toggle('hidden', !hasMultiple);
+            thumbsEl.innerHTML = photoList.map((src, i) => `
+                <button type="button" data-index="${i}" aria-label="Pilih foto ${i + 1}"
+                        class="profil-thumb shrink-0 w-24 sm:w-28 aspect-video rounded-xl overflow-hidden border-2 transition ${i === 0 ? 'border-blue-700 ring-2 ring-blue-200' : 'border-transparent opacity-65 hover:opacity-100'}">
+                    <img src="${esc(src)}" alt="Thumbnail ${i + 1}" loading="lazy" decoding="async"
+                         class="w-full h-full object-cover"
+                         onerror="this.closest('.profil-thumb')?.remove()">
+                </button>
+            `).join('');
 
-            dotsEl.innerHTML = hasMultiple
-                ? photoList.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" class="slider-dot w-2.5 h-2.5 rounded-full ${i === 0 ? 'bg-white' : 'bg-white/50'} transition" data-index="${i}"></button>`).join('')
-                : '';
+            let hovering = false, lastTouch = 0, scrollRaf = null;
 
-            const dots = dotsEl.querySelectorAll('.slider-dot');
+            function getSlides() { return [...track.querySelectorAll('.profil-slide')]; }
+            function getActiveIndex() {
+                const slides = getSlides();
+                if (!slides.length) return 0;
+                const w = track.clientWidth || 1;
+                return Math.min(Math.max(0, Math.round(track.scrollLeft / w)), slides.length - 1);
+            }
 
-            function updateSlider(index) {
-                currentSlide = (index + total) % total;
-                track.style.transform = `translateX(-${currentSlide * 100}%)`;
-                dots.forEach((dot, i) => {
-                    dot.classList.toggle('bg-white', i === currentSlide);
-                    dot.classList.toggle('bg-white/50', i !== currentSlide);
+            function syncGalleryUi() {
+                const slides = getSlides();
+                const total = slides.length;
+                if (!total) { sliderEl.classList.add('hidden'); return; }
+
+                const cur = getActiveIndex();
+                const multi = total > 1;
+                prevBtn?.classList.toggle('hidden', !multi);
+                nextBtn?.classList.toggle('hidden', !multi);
+                dotsEl.classList.toggle('hidden', !multi);
+                thumbsEl.classList.toggle('hidden', !multi);
+                if (counterEl) {
+                    counterEl.classList.toggle('hidden', !multi);
+                    counterEl.textContent = `${cur + 1} / ${total}`;
+                }
+
+                dotsEl.innerHTML = multi
+                    ? slides.map((_, i) => `<button type="button" data-index="${i}" aria-label="Foto ${i + 1}" class="w-2.5 h-2.5 rounded-full transition ${i === cur ? 'bg-white scale-110' : 'bg-white/50'}"></button>`).join('')
+                    : '';
+
+                thumbsEl.querySelectorAll('.profil-thumb').forEach((btn, i) => {
+                    btn.className = `profil-thumb shrink-0 w-24 sm:w-28 aspect-video rounded-xl overflow-hidden border-2 transition ${
+                        i === cur ? 'border-blue-700 ring-2 ring-blue-200 opacity-100' : 'border-transparent opacity-65 hover:opacity-100'
+                    }`;
                 });
             }
 
+            function goToSlide(index) {
+                const slides = getSlides();
+                if (!slides.length) return;
+                const target = (index + slides.length) % slides.length;
+                track.scrollTo({ left: target * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+
             const manual = fn => { lastTouch = Date.now(); fn(); };
-            if (nextBtn) nextBtn.onclick = () => manual(() => updateSlider(currentSlide + 1));
-            if (prevBtn) prevBtn.onclick = () => manual(() => updateSlider(currentSlide - 1));
-            dots.forEach(dot => dot.addEventListener('click', () => manual(() => updateSlider(+dot.dataset.index))));
+            if (nextBtn) nextBtn.onclick = () => manual(() => goToSlide(getActiveIndex() + 1));
+            if (prevBtn) prevBtn.onclick = () => manual(() => goToSlide(getActiveIndex() - 1));
+
+            dotsEl.onclick = e => {
+                const b = e.target.closest('[data-index]');
+                if (b) manual(() => goToSlide(+b.dataset.index));
+            };
+            thumbsEl.onclick = e => {
+                const b = e.target.closest('[data-index]');
+                if (b) manual(() => goToSlide(+b.dataset.index));
+            };
+
+            track.onscroll = () => {
+                if (scrollRaf) return;
+                scrollRaf = requestAnimationFrame(() => { syncGalleryUi(); scrollRaf = null; });
+            };
 
             if (!sliderEl.dataset.touchBound) {
                 sliderEl.dataset.touchBound = '1';
                 sliderEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
                 sliderEl.addEventListener('pointerleave', () => hovering = false);
-                let startX = null;
-                sliderEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; lastTouch = Date.now(); }, { passive: true });
-                sliderEl.addEventListener('touchend', e => {
-                    if (startX === null) return;
-                    const dx = e.changedTouches[0].clientX - startX; startX = null;
-                    if (Math.abs(dx) > 40 && nextBtn && prevBtn) {
-                        (dx < 0 ? nextBtn : prevBtn).click();
-                    }
-                });
+                sliderEl.addEventListener('touchstart', () => { lastTouch = Date.now(); }, { passive: true });
             }
 
             sliderEl.classList.remove('hidden');
+            requestAnimationFrame(syncGalleryUi);
 
-            if (hasMultiple && !reduceMotion) {
-                sliderTimer = setInterval(() => {
+            if (photoList.length > 1 && !reduceMotion) {
+                profilAutoTimer = setInterval(() => {
                     if (hovering || document.hidden || Date.now() - lastTouch < 6000) return;
-                    updateSlider(currentSlide + 1);
-                }, 4000);
+                    const slides = getSlides();
+                    if (slides.length > 1) goToSlide(getActiveIndex() + 1);
+                }, 4500);
             }
         }
 
@@ -961,11 +1024,12 @@
             initProfilSlider(photos);
 
             if (textCol) {
-                if (photos.length) {
-                    textCol.className = '';
-                } else {
-                    textCol.className = 'lg:col-span-2 max-w-3xl mx-auto w-full';
-                }
+                const hasInfos = infos.length > 0;
+                textCol.className = hasInfos
+                    ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'
+                    : 'max-w-3xl';
+                const leftCol = judulEl?.parentElement;
+                if (leftCol) leftCol.className = hasInfos ? 'lg:col-span-8' : '';
             }
 
             section.classList.remove('hidden');
